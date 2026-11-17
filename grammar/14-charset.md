@@ -27,7 +27,7 @@
 - リクエストの `Charset` ヘッダに従って解釈し、**同じ文字コード**で応答します。`Charset` がない場合は、内容から判定します。ただし ASCII だけの要求（SHIORI/2.x など、文字コードを示さない古い呼び出し）には、ACP 版と同じく Shift_JIS で応答します（Mc203-5以降）。
 - ベースウェア（SSP）は、最初に UTF-8 で問い合わせを行い、UTF-8 で応答すれば以降も UTF-8 で通信します。
 - Shift_JIS で応答する場合、Shift_JIS にない文字は `?` になります。
-- `loadu`（UTF-8 のパスで `load`）に対応しています。
+- `loadu`（UTF-8 のパスで `load`）に対応しています。`multi_loadu`（UTF-8）と `multi_load`（OS の既定のコードページ）も同じです（[マルチインスタンス](../shiori/protocol.md#マルチインスタンス)）。
 
 ## SAORI・SSTP・ssu
 

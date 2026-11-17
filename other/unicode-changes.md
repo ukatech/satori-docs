@@ -78,6 +78,11 @@ ACP 版にはなかった機能です。
 
 - YAYA と同じ `Set_loghandler` エクスポートに対応しました。コールバックが設定されている間は、ログをウィンドウに送らず、YAYA と同じ形でコールバックに渡します（[ログ](../shiori/debug.md#ログ)）。
 
+### マルチインスタンス
+
+- YAYA・華和梨と同じ、`multi_loadu` `multi_load` `multi_unload` `multi_request` `multi_Set_loghandler` エクスポートに対応しました（Mc206-8以降）。1 つのプロセスで、複数のゴーストを別々の実体として同時に動かせます。変数・辞書・セーブデータ・乱数・ログの出力先は、実体ごとに分かれます（[マルチインスタンス](../shiori/protocol.md#マルチインスタンス)）。
+- POSIX 版の `load` / `request` / `unload` は、直前に `satori_request` などで選んだ実体を扱っていましたが、常に従来の実体（id 0）を扱うようになりました（Mc206-8以降）。
+
 ## 直された不具合
 
 ACP 版や、Unicode 版の初期のものから直っている点を、里々の使い手に関わる順にまとめます。
